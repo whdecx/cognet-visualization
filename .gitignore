@@ -3,6 +3,11 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.DS_Store
+dist/
+docs/.observablehq/cache/
+node_modules/
+yarn-error.log
 
 # C extensions
 *.so
