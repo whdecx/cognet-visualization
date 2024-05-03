@@ -2,7 +2,7 @@
 title: Example of Observable Framework (Cognet Visualization)
 ---
 
-# Observable Framework example
+# Observable Framework example (Cognet Visualization)
 
 This is a simple example of using Observable Framework to make a document with some visualizations in it.
 
