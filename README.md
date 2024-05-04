@@ -1,8 +1,8 @@
-# 512-Interactive-Visualization
+# CogNet Visualization
 Repository for UW's CSE512 Interactive Visualization Assignment
 
 Matrix of total cognate counts between various languages is contained in the langs_matrix.csv file.
-The cognates were determined algorithmically as detailed in ACL CogNet paper.
+The cognates were determined algorithmically as detailed in ACL CogNet paper. (https://aclanthology.org/P19-1302.pdf)
 
 data_prep.ipynb - Code for getting our data matrix from the database
 
