@@ -1,9 +1,22 @@
 ---
 title: Cognet Visualization
+
 ---
 
 # Cognet Visualization
 
+#### Description
+This visualization allows a user to compare languages based on the number of shared cognates.
+The cognates were determined algorithmically as detailed in the [ACL CogNet paper](https://aclanthology.org/P19-1302.pdf). 
+
+#### Instructions
+1. Select a language from the list that you would like to investigate.
+2. Select the number of languages you would like to be included in the visualization.
+3. The chart will display languages ranked in order of most shared cognates to least shared cognates.
+
+```html
+<style>p { max-width: none; }</style>
+```
 <!-- File  -->
 ```js
     const langs_matrix = FileAttachment("./data/langs_matrix.csv").csv({typed: true});
