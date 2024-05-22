@@ -1,7 +1,7 @@
 ---
 title: Cognet Visualization
 ---
-# Cognet Visualization
+# Cognet Visualization Network Graph
 
 #### Description
 
