@@ -3,7 +3,7 @@ title: Cognet Visualization
 
 ---
 
-# Cognet Visualization
+# Comparison Bar Chart
 
 #### Description
 This visualization allows a user to compare languages based on the number of shared cognates.
