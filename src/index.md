@@ -24,9 +24,9 @@ The cognates were determined algorithmically as detailed in the [ACL CogNet pape
     const langs_matrix = FileAttachment("./data/langs_matrix.csv").csv({typed: true});
 ```
 
-<!-- ```js
-    langs_matrix
-``` -->
+```js
+   <script src="https://code.highcharts.com/highcharts.js"></script>
+```
 
 ```js
 // Create filter and display the input box
