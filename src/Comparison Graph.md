@@ -1,5 +1,5 @@
 ---
-title: A3 Cognet Visualization
+title: A3 Visualization
 
 ---
 
@@ -13,7 +13,6 @@ The cognates were determined algorithmically as detailed in the [ACL CogNet pape
 1. Select a language from the list that you would like to investigate.
 2. Select the number of languages you would like to be included in the visualization.
 3. The chart will display languages ranked in order of most shared cognates to least shared cognates.
-4. Move the cursor over the bars to display detailed information.
 
 ```html
 <style>p { max-width: none; }</style>
