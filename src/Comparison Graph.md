@@ -1,5 +1,5 @@
 ---
-title: A3 Visualization
+title: Comparison Bar Chart
 
 ---
 
