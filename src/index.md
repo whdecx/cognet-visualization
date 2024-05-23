@@ -140,9 +140,6 @@ Highcharts.chart('container', {
     }]
 });
 ```
-```js
-example = FileAttachment("./data/1000003431.png").image()
- ```
 
 <!-- ```js
 sorted_langs_matrix
@@ -160,5 +157,11 @@ sorted_langs_matrix
       .height(300) // Set chart height
     .render()
 ``` -->
+#### Disclaimer
 
+Our prototype is not yet functional; however, we hope to produce a visualization similar to what is shown belo:
+
+```js
+example = FileAttachment("./data/1000003431.png").image()
+ ```
 
