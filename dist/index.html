@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Cognet Visualization</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&amp;display=swap" crossorigin>
+<link rel="preload" as="style" href="./_observablehq/theme-air.css">
+<link rel="preload" as="style" href="./_observablehq/stdlib/inputs.css">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&amp;display=swap" crossorigin>
+<link rel="stylesheet" type="text/css" href="./_observablehq/theme-air.css">
+<link rel="stylesheet" type="text/css" href="./_observablehq/stdlib/inputs.css">
+<link rel="modulepreload" href="./_observablehq/client.js">
+<link rel="modulepreload" href="./_observablehq/runtime.js">
+<link rel="modulepreload" href="./_observablehq/stdlib.js">
+<link rel="modulepreload" href="./_node/highcharts@11.4.3/index.js">
+<link rel="modulepreload" href="./_node/highcharts@11.4.3/highcharts-more.js">
+<link rel="modulepreload" href="./_npm/d3-dsv@3.0.1/_esm.js">
+<link rel="modulepreload" href="./_npm/htl@0.3.1/_esm.js">
+<link rel="modulepreload" href="./_observablehq/stdlib/inputs.js">
+<link rel="modulepreload" href="./_npm/isoformat@0.2.1/_esm.js">
+<script type="module">
+
+import {define} from "./_observablehq/client.js";
+import {registerFile} from "./_observablehq/stdlib.js";
+
+registerFile("./data/1000003431.png", {"name":"./data/1000003431.png","mimeType":"image/png","path":"./_file/data/1000003431.7184e5de.png","lastModified":1716438635906});
+registerFile("./data/langs_matrix.csv", {"name":"./data/langs_matrix.csv","mimeType":"text/csv","path":"./_file/data/langs_matrix.fcb383dd.csv","lastModified":1716438635906});
+
+define({id: "332462d0", inputs: ["html","display"], body: async (html,display) => {
+display(await(
+html.fragment`<style>p { max-width: none; }</style>`
+))
+}});
+
+define({id: "ffa54bdf", inputs: ["FileAttachment"], outputs: ["langs_matrix"], body: (FileAttachment) => {
+    const langs_matrix = FileAttachment("./data/langs_matrix.csv").csv({typed: true});
+return {langs_matrix};
+}});
+
+define({id: "b9926c83", inputs: ["view","Inputs"], outputs: ["numberFilter"], body: (view,Inputs) => {
+// Create filter and display the input box
+// const language = _.chain(langs_matrix)
+//   .map('Language')
+//   .uniq()
+//   .filter()
+//   .sort()
+//   .value();
+
+// const languageFilter = view(Inputs.select(["English",...language], {label: "Main language"}));
+const numberFilter = view(Inputs.range([1, 40000], {step: 1, label: "Minimum number of cognates required for a connection", value: 1000}));
+return {numberFilter};
+}});
+
+define({id: "f205e142", inputs: ["langs_matrix","numberFilter"], outputs: ["findUpperTriangleValues","results"], body: (langs_matrix,numberFilter) => {
+function findUpperTriangleValues(matrix, threshold) {
+    const results = [];
+
+    // Check if the first row and first column are arrays
+    if (!Array.isArray(matrix[0])) {
+        console.error("First row is not an array:", matrix[0]);
+        return results;
+    }
+
+    // Extract row and column names
+    const rowNames = matrix.slice(1).map(row => row[0]);
+    const colNames = matrix[0].slice(1);
+
+    // Iterate through the upper triangle of the matrix
+    for (let i = 1; i < matrix.length; i++) {
+        for (let j = i + 1; j < matrix[i].length; j++) {
+            if (matrix[i][j] > threshold) {
+                results.push([matrix[i][0], matrix[0][j]]);
+            }
+        }
+    }
+
+    return results;
+}
+
+const results = findUpperTriangleValues(langs_matrix, numberFilter);
+return {findUpperTriangleValues,results};
+}});
+
+define({id: "86eafdb0", inputs: ["html","display"], body: async (html,display) => {
+display(await(
+html.fragment`<!-- <script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/networkgraph.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script src="https://code.highcharts.com/modules/accessibility.js"></script> -->
+
+<figure class="highcharts-figure">
+    <div id="container"></div>
+    <p class="highcharts-description">
+        This force directed graph shows an example of a network graph, where
+        the nodes represent languages.
+        The nodes can be dragged around and will be repositioned dynamically.
+        Network graphs are typically used to show relations in data. In this
+        case, we are showing a relational structure.
+    </p>
+</figure>`
+))
+}});
+
+define({id: "f9176a3a", inputs: ["FileAttachment","display"], body: async (FileAttachment,display) => {
+display(await(
+FileAttachment("./data/1000003431.png").image()
+))
+}});
+
+define({id: "ad2e4a41", inputs: ["results"], outputs: ["Highcharts","more"], body: async (results) => {
+const [Highcharts, {default: more}] = await Promise.all([import("./_node/highcharts@11.4.3/index.js"), import("./_node/highcharts@11.4.3/highcharts-more.js")]);
+// Add the nodes option through an event call. We want to start with the parent
+// item and apply separate colors to each child element, then the same color to
+// grandchildren.
+
+more(Highcharts);
+
+Highcharts.chart('container', {
+    chart: {
+        type: 'networkgraph',
+        height: '100%'
+    },
+    title: {
+        text: 'Language Tree',
+        align: 'left'
+    },
+    subtitle: {
+        text: 'A Force-Directed Network Graph in Highcharts',
+        align: 'left'
+    },
+    plotOptions: {
+        networkgraph: {
+            keys: ['from', 'to'],
+            layoutAlgorithm: {
+                enableSimulation: true,
+                friction: -0.9
+            }
+        }
+    },
+    series: [{
+        accessibility: {
+            enabled: false
+        },
+        dataLabels: {
+            enabled: true,
+            linkFormat: '',
+            style: {
+                fontSize: '0.8em',
+                fontWeight: 'normal'
+            }
+        },
+        id: 'lang-tree',
+        data: results
+    }]
+});
+return {Highcharts,more};
+}});
+
+</script>
+<input id="observablehq-sidebar-toggle" type="checkbox" title="Toggle sidebar">
+<label id="observablehq-sidebar-backdrop" for="observablehq-sidebar-toggle"></label>
+<nav id="observablehq-sidebar">
+  <ol>
+    <label id="observablehq-sidebar-close" for="observablehq-sidebar-toggle"></label>
+    <li class="observablehq-link observablehq-link-active"><a href="./">Cognet Visualization</a></li>
+  </ol>
+  <ol>
+    <li class="observablehq-link"><a href="./Comparison%20Graph">Cognet Visualization</a></li>
+  </ol>
+</nav>
+<script>{Object.assign(document.createElement("a"),{href:""}).password&&location.replace(location.href);const e=document.querySelector("#observablehq-sidebar"),t=document.querySelector("#observablehq-sidebar-toggle"),r=sessionStorage.getItem("observablehq-sidebar");r?t.checked=r==="true":t.indeterminate=!0;for(const o of document.querySelectorAll("#observablehq-sidebar summary")){const s=o.parentElement;switch(sessionStorage.getItem(`observablehq-sidebar:${o.textContent}`)){case"true":s.open=!0;break;case"false":s.classList.contains("observablehq-section-active")||(s.open=!1);break}}addEventListener("beforeunload",()=>sessionStorage.setItem("observablehq-sidebar-scrolly",`${e.scrollTop}`));const a=sessionStorage.getItem("observablehq-sidebar-scrolly");a!=null&&(e.style.cssText="overflow: hidden;",e.scrollTop=+a,e.style.cssText="");}</script>
+<aside id="observablehq-toc" data-selector="h1:not(:first-of-type), h2:first-child, :not(h1) + h2">
+<nav>
+</nav>
+</aside>
+<div id="observablehq-center">
+<main id="observablehq-main" class="observablehq">
+<h1 id="cognet-visualization-network-graph" tabindex="-1"><a class="observablehq-header-anchor" href="#cognet-visualization-network-graph">Cognet Visualization Network Graph</a></h1>
+<h4 id="description" tabindex="-1"><a class="observablehq-header-anchor" href="#description">Description</a></h4>
+<p>This visualization allows a user to compare languages based on the number of shared cognates.
+The cognates were determined algorithmically as detailed in the <a href="https://aclanthology.org/P19-1302.pdf" target="_blank" rel="noopener noreferrer">ACL CogNet paper</a>.</p>
+<h4 id="instructions" tabindex="-1"><a class="observablehq-header-anchor" href="#instructions">Instructions</a></h4>
+<ol>
+<li>Select a cognate threshold.</li>
+<li>The chart will display connections between languages that meet the minumum cognate requirement.</li>
+</ol>
+<div id="cell-332462d0" class="observablehq observablehq--block observablehq--loading"></div>
+<!-- File  -->
+<div id="cell-ffa54bdf" class="observablehq observablehq--block"></div>
+<div class="observablehq observablehq--block">
+  <div class="observablehq--inspect observablehq--error">SyntaxError: Unexpected token (1:3)</div>
+</div>
+<div id="cell-b9926c83" class="observablehq observablehq--block"></div>
+<!-- ```js
+languageFilter
+``` -->
+<div id="cell-f205e142" class="observablehq observablehq--block"></div>
+<div id="cell-86eafdb0" class="observablehq observablehq--block observablehq--loading"></div>
+<h4 id="disclaimer" tabindex="-1"><a class="observablehq-header-anchor" href="#disclaimer">Disclaimer</a></h4>
+<p>Our prototype is not yet functional; however, we hope to produce a visualization similar to what is shown below:</p>
+<div id="cell-f9176a3a" class="observablehq observablehq--block observablehq--loading"></div>
+<div id="cell-ad2e4a41" class="observablehq observablehq--block"></div>
+<!-- ```js
+sorted_langs_matrix
+``` -->
+<!-- ```js
+    vl.markBar({ tooltip: true }) // Make a bar chart
+      .data(sorted_langs_matrix)
+      .title("How many cognates does it share with " + languageFilter + "?")
+      .encode(
+        vl.y().fieldQ(languageFilter).title("Number of cognates"),
+        vl.x().fieldO("Language").sort("-y").axis({labelAngle: -45}).title("Language (Descending order)"),
+        vl.tooltip(['Language', languageFilter]),
+      ).width(700 + 5 * numberFilter) // Set chart width to vary with the webpage size
+      .height(300) // Set chart height
+    .render()
+``` -->
+</main>
+<footer id="observablehq-footer">
+<nav><a rel="next" href="./Comparison%20Graph"><span>Cognet Visualization</span></a></nav>
+<div>Built with <a href="https://observablehq.com/" target="_blank" rel="noopener noreferrer">Observable</a> on <a title="2024-05-22T22:09:08">May 22, 2024</a>.</div>
+</footer>
+</div>

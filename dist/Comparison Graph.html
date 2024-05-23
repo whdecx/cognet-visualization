@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Cognet Visualization</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&amp;display=swap" crossorigin>
+<link rel="preload" as="style" href="./_observablehq/theme-air.css">
+<link rel="preload" as="style" href="./_observablehq/stdlib/inputs.css">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&amp;display=swap" crossorigin>
+<link rel="stylesheet" type="text/css" href="./_observablehq/theme-air.css">
+<link rel="stylesheet" type="text/css" href="./_observablehq/stdlib/inputs.css">
+<link rel="modulepreload" href="./_observablehq/client.js">
+<link rel="modulepreload" href="./_observablehq/runtime.js">
+<link rel="modulepreload" href="./_observablehq/stdlib.js">
+<link rel="modulepreload" href="./_npm/d3-dsv@3.0.1/_esm.js">
+<link rel="modulepreload" href="./_npm/lodash@4.17.21/_esm.js">
+<link rel="modulepreload" href="./_npm/htl@0.3.1/_esm.js">
+<link rel="modulepreload" href="./_observablehq/stdlib/inputs.js">
+<link rel="modulepreload" href="./_observablehq/stdlib/vega-lite.js">
+<link rel="modulepreload" href="./_npm/isoformat@0.2.1/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-lite-api@5.6.0/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-lite@5.18.1/_esm.js">
+<link rel="modulepreload" href="./_npm/vega@5.29.0/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-util@1.17.2/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-event-selector@3.0.1/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-expression@5.1.0/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-dataflow@5.7.5/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-transforms@4.11.1/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-view-transforms@4.5.9/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-encode@4.10.0/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-geo@4.4.1/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-force@4.2.0/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-hierarchy@4.1.1/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-label@1.2.1/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-regression@1.2.0/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-voronoi@4.2.2/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-wordcloud@4.1.4/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-crossfilter@4.1.1/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-statistics@1.9.0/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-time@2.1.1/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-loader@4.5.1/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-scenegraph@4.12.0/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-scale@7.4.0/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-projection@1.6.0/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-view@5.12.1/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-format@1.1.1/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-functions@5.14.0/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-parser@6.3.0/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-runtime@6.1.4/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-array@3.2.4/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-interpolate@3.0.1/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-geo@3.1.1/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-color@3.1.0/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-canvas@1.2.7/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-force@3.0.0/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-hierarchy@3.1.2/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-delaunay@6.0.4/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-time@3.1.0/_esm.js">
+<link rel="modulepreload" href="./_npm/topojson-client@3.1.0/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-shape@3.2.0/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-path@3.1.0/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-scale@4.0.2/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-scale-chromatic@3.1.0/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-geo-projection@4.0.0/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-timer@3.0.1/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-format@3.1.0/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-time-format@4.1.0/_esm.js">
+<link rel="modulepreload" href="./_npm/vega-selections@5.4.2/_esm.js">
+<link rel="modulepreload" href="./_npm/internmap@2.0.3/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-quadtree@3.0.1/_esm.js">
+<link rel="modulepreload" href="./_npm/d3-dispatch@3.0.1/_esm.js">
+<link rel="modulepreload" href="./_npm/delaunator@5.0.1/_esm.js">
+<link rel="modulepreload" href="./_npm/robust-predicates@3.0.2/_esm.js">
+<script type="module">
+
+import {define} from "./_observablehq/client.js";
+import {registerFile} from "./_observablehq/stdlib.js";
+
+registerFile("./data/langs_matrix.csv", {"name":"./data/langs_matrix.csv","mimeType":"text/csv","path":"./_file/data/langs_matrix.fcb383dd.csv","lastModified":1716438635906});
+
+define({id: "332462d0", inputs: ["html","display"], body: async (html,display) => {
+display(await(
+html.fragment`<style>p { max-width: none; }</style>`
+))
+}});
+
+define({id: "ffa54bdf", inputs: ["FileAttachment"], outputs: ["langs_matrix"], body: (FileAttachment) => {
+    const langs_matrix = FileAttachment("./data/langs_matrix.csv").csv({typed: true});
+return {langs_matrix};
+}});
+
+define({id: "4694134b", inputs: ["_","langs_matrix","view","Inputs","Generators"], outputs: ["language","languageFilter","numberFilter","width"], body: (_,langs_matrix,view,Inputs,Generators) => {
+// Create filter and display the input box
+const language = _.chain(langs_matrix)
+  .map('Language')
+  .uniq()
+  .filter()
+  .sort()
+  .value();
+
+const languageFilter = view(Inputs.select(["English",...language], {label: "Main language"}));
+const numberFilter = view(Inputs.range([1, 150], {step: 1, label: "Number of languages to include", value: 50}));
+const width = Generators.width(document.querySelector("main"));
+return {language,languageFilter,numberFilter,width};
+}});
+
+define({id: "6a185597", inputs: ["langs_matrix","languageFilter","numberFilter"], outputs: ["sorted_langs_matrix","sortedFilteredLangs"], body: (langs_matrix,languageFilter,numberFilter) => {
+    let sorted_langs_matrix = [...langs_matrix]
+    // Sort data by 'amount' in descending order and take the top 50 and take out its own
+    // Create a copy of the array to avoid mutating the original
+    const sortedFilteredLangs = sorted_langs_matrix.slice()
+    .sort((a, b) => {
+        // Ensure the keys exist and are numbers
+        const valA = Number(a[languageFilter]);
+        const valB = Number(b[languageFilter]);
+        return valB - valA;
+    })
+    .filter(item => item['Language'] !== languageFilter)
+    .slice(0, numberFilter);
+return {sorted_langs_matrix,sortedFilteredLangs};
+}});
+
+define({id: "b8d43d28", inputs: ["languageFilter"], outputs: ["calculation"], body: (languageFilter) => {
+    let calculation = `datum['${languageFilter}']/datum.total * 100`;
+    console.log(calculation);
+return {calculation};
+}});
+
+define({id: "90fb71ba", inputs: ["vl","sortedFilteredLangs","languageFilter","calculation","width","display"], body: async (vl,sortedFilteredLangs,languageFilter,calculation,width,display) => {
+display(await(
+    vl.markBar({ tooltip: true }) // Make a bar chart
+      .data(sortedFilteredLangs)
+      .title("How many cognates does it share with " + languageFilter + "?")
+      .transform([
+          {
+            "joinaggregate": [{
+               "op": "sum",
+               "field": languageFilter,
+               "as": "total"
+            }]
+          },
+          {
+            "calculate":calculation,
+            "as": "ratio"
+          }])
+      .encode(
+        vl.y().fieldQ(languageFilter).title("Number of cognates"),
+        vl.x().fieldO("Language").sort("-y").axis({labelAngle: -45}).title("Language (Descending order)"),
+        vl.color({"legend":null ,"field":"ratio", "type": "quantitative", "sort":"y", "scale":{"type": "linear","scheme":{"name":"purples", "extent":[0.5, 1]}}}),
+        vl.tooltip(['Language', {"field":languageFilter, "type": "quantitative", "title": "Number of cognates"}, {"field":"ratio", "type": "quantitative", "title": "Percent of the total(Current Chart)"}]),
+      ).width(width) // Set chart width to vary with the webpage size
+      .height(300) // Set chart height
+    .render()
+))
+}});
+
+</script>
+<input id="observablehq-sidebar-toggle" type="checkbox" title="Toggle sidebar">
+<label id="observablehq-sidebar-backdrop" for="observablehq-sidebar-toggle"></label>
+<nav id="observablehq-sidebar">
+  <ol>
+    <label id="observablehq-sidebar-close" for="observablehq-sidebar-toggle"></label>
+    <li class="observablehq-link"><a href="./">Cognet Visualization</a></li>
+  </ol>
+  <ol>
+    <li class="observablehq-link observablehq-link-active"><a href="./Comparison%20Graph">Cognet Visualization</a></li>
+  </ol>
+</nav>
+<script>{Object.assign(document.createElement("a"),{href:""}).password&&location.replace(location.href);const e=document.querySelector("#observablehq-sidebar"),t=document.querySelector("#observablehq-sidebar-toggle"),r=sessionStorage.getItem("observablehq-sidebar");r?t.checked=r==="true":t.indeterminate=!0;for(const o of document.querySelectorAll("#observablehq-sidebar summary")){const s=o.parentElement;switch(sessionStorage.getItem(`observablehq-sidebar:${o.textContent}`)){case"true":s.open=!0;break;case"false":s.classList.contains("observablehq-section-active")||(s.open=!1);break}}addEventListener("beforeunload",()=>sessionStorage.setItem("observablehq-sidebar-scrolly",`${e.scrollTop}`));const a=sessionStorage.getItem("observablehq-sidebar-scrolly");a!=null&&(e.style.cssText="overflow: hidden;",e.scrollTop=+a,e.style.cssText="");}</script>
+<aside id="observablehq-toc" data-selector="h1:not(:first-of-type), h2:first-child, :not(h1) + h2">
+<nav>
+</nav>
+</aside>
+<div id="observablehq-center">
+<main id="observablehq-main" class="observablehq">
+<h1 id="comparison-bar-chart" tabindex="-1"><a class="observablehq-header-anchor" href="#comparison-bar-chart">Comparison Bar Chart</a></h1>
+<h4 id="description" tabindex="-1"><a class="observablehq-header-anchor" href="#description">Description</a></h4>
+<p>This visualization allows a user to compare languages based on the number of shared cognates.
+The cognates were determined algorithmically as detailed in the <a href="https://aclanthology.org/P19-1302.pdf" target="_blank" rel="noopener noreferrer">ACL CogNet paper</a>.</p>
+<h4 id="instructions" tabindex="-1"><a class="observablehq-header-anchor" href="#instructions">Instructions</a></h4>
+<ol>
+<li>Select a language from the list that you would like to investigate.</li>
+<li>Select the number of languages you would like to be included in the visualization.</li>
+<li>The chart will display languages ranked in order of most shared cognates to least shared cognates.</li>
+<li>Move the cursor over the bars to display detailed information.</li>
+</ol>
+<div id="cell-332462d0" class="observablehq observablehq--block observablehq--loading"></div>
+<!-- File  -->
+<div id="cell-ffa54bdf" class="observablehq observablehq--block"></div>
+<!-- ```js
+    langs_matrix
+``` -->
+<div id="cell-4694134b" class="observablehq observablehq--block"></div>
+<!-- ```js
+languageFilter
+``` -->
+<div id="cell-6a185597" class="observablehq observablehq--block"></div>
+<div id="cell-b8d43d28" class="observablehq observablehq--block"></div>
+<div id="cell-90fb71ba" class="observablehq observablehq--block observablehq--loading"></div>
+<h4 id="write-up" tabindex="-1"><a class="observablehq-header-anchor" href="#write-up">Write-Up</a></h4>
+<p>In our project, we explored the relations between different languages through the number of their cognate words utilizing data from the CogNet Database. This database consists of a list of “concepts” that are mapped to sets of cognate words across 338 different languages. To prepare this data for our use in this project we processed all concepts and their associated lists of cognates to construct a symmetric adjacency matrix where the value of entry [i,j] corresponds to the number of concepts that have cognates in both languages i and j. We decided that it might be interesting to explore how close a specific language is related to others through interaction in this project. We wanted to create an interactive visualization where you could select a language and see how closely related (in terms of cognates) it was with other languages. We first considered just displaying a rank-ordered list of the languages where those that were first shared the greatest number of cognates with the language of interest. We thought that this idea could be interesting, but wanted to create a visualization that communicated more information about these relationships because a lot of insight can be lost when it is all boiled down to solely a rank. We then decided to make a bar plot where each bar was a distinct language whose height corresponded to the number of shared concepts with the language of interest. We thought that such a visualization could convey more quantitative information about the relationships between the languages and provide more context for the ranking. We decided to arrange the bars such that they would appear in descending order which added to visual appeal and made comparison of different language relationships easier. We also added an option to select how many languages to display in order to give users the option to focus on the most similar languages and not be distracted by bars for the other 337 languages.</p>
+<p>We first met to discuss the CogNet database and how we could explore the data with different visualizations and decided to explore how closely languages are related to others through interaction. We then began the process of obtaining and preparing the data for our purposes in this assignment before starting to create the visualization. We created our visualization with the Observable Framework and then published it through Gitlab. We cooperated and discussed each component as a group, but our the primary division of tasks was as follows:</p>
+<ul>
+<li>Cameron - Data Acquisition and Preparation</li>
+<li>Xun - Data Visualization</li>
+<li>Kellen - Visualization Publishing and Writing</li>
+</ul>
+<p>Overall, we spent around 12 hours on this assignment and the most time consuming aspect ended up being preparation of the data for use in our visualization</p>
+</main>
+<footer id="observablehq-footer">
+<nav><a rel="prev" href="./"><span>Cognet Visualization</span></a></nav>
+<div>Built with <a href="https://observablehq.com/" target="_blank" rel="noopener noreferrer">Observable</a> on <a title="2024-05-22T22:09:08">May 22, 2024</a>.</div>
+</footer>
+</div>
