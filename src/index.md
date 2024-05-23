@@ -140,7 +140,9 @@ Highcharts.chart('container', {
     }]
 });
 ```
-
+```js
+example = FileAttachment("./data/1000003431.png").image()
+ ```
 
 <!-- ```js
 sorted_langs_matrix
