@@ -15,7 +15,9 @@
     "d3-time-format": "^4.1.0",
     "highcharts": "^11.4.3",
     "highcharts-more": "^0.1.7",
-    "observable": "^2.1.4"
+    "observable": "^2.1.4",
+    "papa": "^0.0.0",
+    "papaparse": "^5.4.1"
   },
   "devDependencies": {
     "rimraf": "^5.0.5"
