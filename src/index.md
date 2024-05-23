@@ -96,7 +96,7 @@ const results = findUpperTriangleValues(langs_matrix, numberFilter);
 Our prototype is not yet functional; however, we hope to produce a visualization similar to what is shown below:
 
 ```js
-example = FileAttachment("./data/1000003431.png").image()
+FileAttachment("./data/1000003431.png").image()
  ```
  
 ```js
