@@ -18,6 +18,11 @@ const langs_matrix = FileAttachment("./data/langs_matrix.csv").csv({typed: true}
         This visualization allows a user to compare languages based on the number of shared cognates.
         The cognates were determined algorithmically as detailed in the <a href="https://aclanthology.org/P19-1302.pdf">ACL CogNet paper</a>.
     </p>
+    <p>
+        This force directed graph shows an example of a network graph, where
+        the nodes represent languages.
+        The nodes can be dragged around and will be repositioned dynamically.
+    </p>
 
 <h4>Instructions</h4>
     <ol>
@@ -27,14 +32,8 @@ const langs_matrix = FileAttachment("./data/langs_matrix.csv").csv({typed: true}
 
 <figure class="highcharts-figure">
         <div id="container"></div>
-        <p class="highcharts-description">
-            This force directed graph shows an example of a network graph, where
-            the nodes represent languages.
-            The nodes can be dragged around and will be repositioned dynamically.
-            Network graphs are typically used to show relations in data. In this
-            case, we are showing a relational structure.
-        </p>
-    </figure>
+
+</figure>
 
 <!-- Element to display the langs_matrix 
 <h4>Data:</h4>
@@ -453,7 +452,7 @@ Yoruba,93,20,0,0,35,3,155,0,3,68,8,8,43,27,39,17,0,67,0,42,98,36,36,4,132,50,5,4
                 align: 'left'
             },
             subtitle: {
-                text: 'A Force-Directed Network Graph in Highcharts',
+                text: 'A Force-Directed Network Graph',
                 align: 'left'
             },
             plotOptions: {
