@@ -91,6 +91,14 @@ const results = findUpperTriangleValues(langs_matrix, numberFilter);
     </p>
 </figure>
 ```
+#### Disclaimer
+
+Our prototype is not yet functional; however, we hope to produce a visualization similar to what is shown below:
+
+```js
+example = FileAttachment("./data/1000003431.png").image()
+ ```
+ 
 ```js
 
 // Add the nodes option through an event call. We want to start with the parent
@@ -157,11 +165,5 @@ sorted_langs_matrix
       .height(300) // Set chart height
     .render()
 ``` -->
-#### Disclaimer
 
-Our prototype is not yet functional; however, we hope to produce a visualization similar to what is shown belo:
-
-```js
-example = FileAttachment("./data/1000003431.png").image()
- ```
 
