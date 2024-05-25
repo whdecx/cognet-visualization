@@ -12,105 +12,170 @@ const language = _.chain(langs_matrix)
   .value();
 
 const languageFilter = view(Inputs.select(["English",...language], {label: "Main language"}));
-const numberFilter = view(Inputs.range([3000, 10000], {step: 1, label: "Number of languages to include", value: 50}));
+const numberFilter = view(Inputs.range([10000, 10000], {step: 1, label: "Number of languages to include", value: 50}));
 const width = Generators.width(document.querySelector("main"));
 ```
 
 
 ```html
-<div id="container"></div>
+<div id="vis"></div>
 ```
 
 
 
 ```js
-    import {require} from "npm:d3-require";
-    // Require Highcharts
-    const Highcharts = await require('highcharts');
+const miserable = FileAttachment("./data/miserable.json").json();
+import embed from "npm:vega-embed";
+const spec = {
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "A node-link diagram with force-directed layout, depicting character co-occurrence in the novel Les Misérables.",
+  "width": width,
+  "height": 700,
+  "padding": 0,
+  "autosize": "none",
 
-    // Load the modules
-    await require('highcharts/modules/networkgraph');
-    await require('highcharts/modules/exporting');
-    await require('highcharts/modules/accessibility');
-
-
-    function convertObjectsToArray(objects) {
-        if (objects.length === 0) return [];
-
-        // Assuming all objects have the same keys
-        const keys = Object.keys(objects[0]);
-
-        // Create an array of arrays, including the keys as the first row if desired
-        const arrayOfArrays = objects.map(obj => 
-            keys.map(key => obj[key])
-        );
-
-        // Optionally, prepend the keys as the first row of the array
-        arrayOfArrays.unshift(keys);
-
-        return arrayOfArrays;
-    }
-
-    function findUpperTriangleValues(matrix, threshold) {
-            var results = [];
-
-            if (!Array.isArray(matrix[0])) {
-                console.error("First row is not an array:", matrix[0]);
-                return results;
-            }
-
-            const rowNames = matrix.slice(1).map(row => row[0]);
-            const colNames = matrix[0].slice(1);
-
-            for (let i = 1; i < matrix.length; i++) {
-                for (let j = i + 1; j < matrix[i].length; j++) {
-                    if (matrix[i][j] > threshold) {
-                        results.push([matrix[i][0], matrix[0][j]]);
-                    }
-                }
-            }
-
-            return results;
+  "signals": [
+    { "name": "cx", "update": "width / 2" },
+    { "name": "cy", "update": "height / 2" },
+    { "name": "nodeRadius", "value": 8,
+      "bind": {"input": "range", "min": 1, "max": 50, "step": 1} },
+    { "name": "nodeCharge", "value": -30,
+      "bind": {"input": "range", "min":-100, "max": 10, "step": 1} },
+    { "name": "linkDistance", "value": 30,
+      "bind": {"input": "range", "min": 5, "max": 100, "step": 1} },
+    { "name": "static", "value": true,
+      "bind": {"input": "checkbox"} },
+    {
+      "description": "State variable for active node fix status.",
+      "name": "fix", "value": false,
+      "on": [
+        {
+          "events": "symbol:pointerout[!event.buttons], window:pointerup",
+          "update": "false"
+        },
+        {
+          "events": "symbol:pointerover",
+          "update": "fix || true"
+        },
+        {
+          "events": "[symbol:pointerdown, window:pointerup] > window:pointermove!",
+          "update": "xy()",
+          "force": true
         }
+      ]
+    },
+    {
+      "description": "Graph node most recently interacted with.",
+      "name": "node", "value": null,
+      "on": [
+        {
+          "events": "symbol:pointerover",
+          "update": "fix === true ? item() : node"
+        }
+      ]
+    },
+    {
+      "description": "Flag to restart Force simulation upon data changes.",
+      "name": "restart", "value": false,
+      "on": [
+        {"events": {"signal": "fix"}, "update": "fix && fix.length"}
+      ]
+    }
+  ],
 
-    const results = findUpperTriangleValues(convertObjectsToArray(langs_matrix), numberFilter);
+  "data": [
+    {
+      "name": "node-data",
+      "url": "https://raw.githubusercontent.com/vega/vega-datasets/main/data/miserables.json",
+      "format": {"type": "json", "property": "nodes"}
+    },
+    {
+      "name": "link-data",
+      "url": "https://raw.githubusercontent.com/vega/vega-datasets/main/data/miserables.json",
+      "format": {"type": "json", "property": "links"}
+    }
+  ],
 
-    Highcharts.chart('container', {
-        chart: {
-            type: 'networkgraph',
-            height: '100%'
+  "scales": [
+    {
+      "name": "color",
+      "type": "ordinal",
+      "domain": {"data": "node-data", "field": "group"},
+      "range": {"scheme": "category20c"}
+    }
+  ],
+
+  "marks": [
+    {
+      "name": "nodes",
+      "type": "symbol",
+      "zindex": 1,
+
+      "from": {"data": "node-data"},
+      "on": [
+        {
+          "trigger": "fix",
+          "modify": "node",
+          "values": "fix === true ? {fx: node.x, fy: node.y} : {fx: fix[0], fy: fix[1]}"
         },
-        title: {
-            text: 'Language Tree',
-            align: 'left'
+        {
+          "trigger": "!fix",
+          "modify": "node", "values": "{fx: null, fy: null}"
+        }
+      ],
+
+      "encode": {
+        "enter": {
+          "fill": {"scale": "color", "field": "group"},
+          "stroke": {"value": "white"}
         },
-        subtitle: {
-            text: 'A Force-Directed Network Graph',
-            align: 'left'
-        },
-        plotOptions: {
-            networkgraph: {
-                keys: ['from', 'to'],
-                layoutAlgorithm: {
-                    enableSimulation: true,
-                    friction: -0.9
-                }
-            }
-        },
-        series: [{
-            accessibility: {
-                enabled: false
-            },
-            dataLabels: {
-                enabled: true,
-                linkFormat: '',
-                style: {
-                    fontSize: '0.8em',
-                    fontWeight: 'normal'
-                }
-            },
-            id: 'lang-tree',
-            data: results
-        }]
-    });
+        "update": {
+          "size": {"signal": "2 * nodeRadius * nodeRadius"},
+          "cursor": {"value": "pointer"}
+        }
+      },
+
+      "transform": [
+        {
+          "type": "force",
+          "iterations": 300,
+          "restart": {"signal": "restart"},
+          "static": {"signal": "static"},
+          "signal": "force",
+          "forces": [
+            {"force": "center", "x": {"signal": "cx"}, "y": {"signal": "cy"}},
+            {"force": "collide", "radius": {"signal": "nodeRadius"}},
+            {"force": "nbody", "strength": {"signal": "nodeCharge"}},
+            {"force": "link", "links": "link-data", "distance": {"expr": "200 /datum.value/datum.value"}}
+          ]
+        }
+      ]
+    },
+    {
+      "type": "path",
+      "from": {"data": "link-data"},
+      "interactive": false,
+      "encode": {
+        "update": {
+          "stroke": {"value": "#ccc"},
+          "strokeWidth": {"value": 0.5}
+        }
+      },
+      "transform": [
+        {
+          "type": "linkpath",
+          "require": {"signal": "force"},
+          "shape": "line",
+          "sourceX": "datum.source.x", "sourceY": "datum.source.y",
+          "targetX": "datum.target.x", "targetY": "datum.target.y"
+        }
+      ]
+    }
+  ]
+}
+
+const result = await embed('#vis', spec);
+
+console.log(result.view);
+
 ```
