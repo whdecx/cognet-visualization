@@ -79,7 +79,7 @@ import * as d3 from "npm:d3";
 
 // Specify the dimensions of the chart.
 const width = 1000;
-const height = 800;
+const height = 600;
 
 
 // Specify the color scale.
@@ -260,6 +260,6 @@ display(svg.node());
         vl.color({"legend":null ,"field":"ratio", "type": "quantitative", "sort":"y", "scale":{"type": "linear","scheme":{"name":"purples", "extent":[0.5, 1]}}}),
         vl.tooltip(['Language', {"field":languageFilter, "type": "quantitative", "title": "Number of cognates"}, {"field":"ratio", "type": "quantitative", "title": "Percent of the total(Current Chart)"}]),
       ).width(width) // Set chart width to vary with the webpage size
-      .height(300) // Set chart height
+      .height(100) // Set chart height
     .render()
 ```
