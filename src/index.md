@@ -50,6 +50,13 @@ for (let i = 1; i < matrix.length; i++) {
 let node_names_arr = Array.from(node_names);
 let node_index_to_sum = new Array(node_names_arr.length).fill(0);
 let node_index_to_count = new Array(node_names_arr.length).fill(0);
+let node_index_to_neighbor_indices = [];
+
+
+// Populate the array with new Set objects
+for (let i = 0; i < node_names_arr.length; i++) {
+    node_index_to_neighbor_indices[i] = new Set();
+}
 
 for (let i = 1; i < matrix.length; i++) {
     for (let j = i + 1; j < matrix[i].length; j++) {
@@ -61,16 +68,18 @@ for (let i = 1; i < matrix.length; i++) {
             node_index_to_sum[target_index] += matrix[i][j];
             node_index_to_count[source_index] += 1;
             node_index_to_count[target_index] += 1;
+            node_index_to_neighbor_indices[source_index].add(target_index);
+            node_index_to_neighbor_indices[target_index].add(source_index);
         }
     }
 }
 
 for (let i = 0; i < node_names_arr.length; i++) {
-    node_in_use.push({'name': node_names_arr[i], 'index': i, 'group': 0, 'sum': node_index_to_sum[i]})
+    node_in_use.push({'name': node_names_arr[i], 'index': i, 'group': 0, 'sum': node_index_to_sum[i], 'neighbors': Array.from(node_index_to_neighbor_indices[i])});
 }
 
 let max_sum = Math.max(...node_index_to_sum);
-// console.log(link_in_use);
+console.log(node_in_use);
 ```
 
 
@@ -125,7 +134,8 @@ const node = svg.append("g")
     .join("circle")
     .attr("r", d => compute_radius(d.sum))
     .attr("fill", d => color(d.group))
-    .on("click", handleNodeClick);;
+    .attr("id", d => '${d.index}')
+    .on("click", handleNodeClick);
 
 node.append("title")
     .text(d => d.name);
@@ -207,6 +217,7 @@ function handleNodeClick(event, d) {
     d.selected = !d.selected;
     d3.selectAll("circle").style("fill", d => color(d.group));
     node.data().forEach(dp => dp === d? null:dp.selected = false);
+    d.selected ? svg.selectAll("circle").filter((dp, i) => d.neighbors.includes(i)).style("fill", "yellow"):null;
     d3.select(this).style("fill", d.selected? "red": d => color(d.group));
     d.selected? changeTo(d.name): changeTo("English");
 }
