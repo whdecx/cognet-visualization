@@ -1,7 +1,7 @@
 
 ```js
 const langs_matrix = FileAttachment("./data/langs_matrix.csv").csv({typed: false});
-const threshold = view(Inputs.range([10, 10000], {step: 1, label: "Number of languages to include", value: 3000}));
+const threshold = view(Inputs.range([700, 10000], {step: 1, label: "Number of languages to include", value: 3000}));
 ```
 
 ```js
@@ -42,20 +42,26 @@ for (let i = 1; i < matrix.length; i++) {
 }
 
 let node_names_arr = Array.from(node_names);
+let node_index_to_sum = new Array(node_names_arr.length).fill(0);
 
 for (let i = 1; i < matrix.length; i++) {
     for (let j = i + 1; j < matrix[i].length; j++) {
         if (matrix[i][j] > threshold) {
-            link_in_use.push({'source': node_names_arr.indexOf(matrix[i][0]), 'target': node_names_arr.indexOf(matrix[0][j]), 'value': matrix[i][j]});
+            let source_index = node_names_arr.indexOf(matrix[i][0]);
+            let target_index = node_names_arr.indexOf(matrix[0][j]);
+            link_in_use.push({'source': source_index, 'target': target_index, 'value': matrix[i][j]});
+            node_index_to_sum[source_index] += matrix[i][j];
+            node_index_to_sum[target_index] += matrix[i][j];
         }
     }
 }
 
 for (let i = 0; i < node_names_arr.length; i++) {
-    node_in_use.push({'name': node_names_arr[i], 'index': i, 'group': 0})
+    node_in_use.push({'name': node_names_arr[i], 'index': i, 'group': 0, 'sum': node_index_to_sum[i]})
 }
 
-// console.log(node_in_use);
+let max_sum = Math.max(...node_index_to_sum);
+console.log(max_sum);
 // console.log(link_in_use);
 ```
 
@@ -79,10 +85,11 @@ const nodes = node_in_use.map(d => ({...d}));
 
 // Create a simulation with several forces.
 const simulation = d3.forceSimulation(nodes)
-    .force("link", d3.forceLink(links).id(d => d.index))
-    .force("charge", d3.forceManyBody())
+    .force("link", d3.forceLink(links).id(d => d.index).distance(100))
+    .force("charge", d3.forceManyBody().strength(-200))
     .force("x", d3.forceX())
-    .force("y", d3.forceY());
+    .force("y", d3.forceY())
+    .force("collide", d3.forceCollide((d) => compute_radius(d.sum)));
 
 // Create the SVG container.
 const svg = d3.create("svg")
@@ -98,7 +105,7 @@ const link = svg.append("g")
     .selectAll("line")
     .data(links)
     .join("line")
-    .attr("stroke-width", 1);
+    .attr("stroke-width", d => 1);
 
 const node = svg.append("g")
     .attr("stroke", "#fff")
@@ -106,11 +113,29 @@ const node = svg.append("g")
     .selectAll("circle")
     .data(nodes)
     .join("circle")
-    .attr("r", 5)
+    .attr("r", d => compute_radius(d.sum))
     .attr("fill", d => color(d.group));
 
 node.append("title")
-    .text(d => d.id);
+    .text(d => d.name);
+
+// Add labels for each node.
+const labels = svg.append("g")
+    .selectAll("text")
+    .data(nodes)
+    .join("text")
+    .attr("x", d => d.x)
+    .attr("y", d=> d.y)
+    .attr("text-anchor", "middle")
+    .attr("dy", '-2em') // Vertical alignment
+    .style("font-size", "11px")
+    .style("fill", "black")
+    .style("font-weight", "bolder")
+    .style("font-family", "Arial, sans-serif")
+    .attr("stroke", "white")
+    .attr("stroke-width", 0.5) 
+    .text(d => d.name);
+
 
 // Add a drag behavior.
 node.call(d3.drag()
@@ -129,6 +154,10 @@ simulation.on("tick", () => {
     node
         .attr("cx", d => d.x)
         .attr("cy", d => d.y);
+
+    labels
+        .attr("x", d => d.x)
+        .attr("y", d => d.y);
 });
 
 // Reheat the simulation when drag starts, and fix the subject position.
@@ -150,6 +179,16 @@ function dragended(event) {
     if (!event.active) simulation.alphaTarget(0);
     event.subject.fx = null;
     event.subject.fy = null;
+}
+
+// Formula to compute radius of a node.
+function compute_radius(input){
+    return Math.max(5, Math.log(input)/15);
+}
+
+// Formula for computing stroke width of a link.
+function compute_stroke_width(input){
+    return Math.max(1, Math.log(input)/15);
 }
 
 display(svg.node());
