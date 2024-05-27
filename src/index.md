@@ -79,7 +79,7 @@ for (let i = 0; i < node_names_arr.length; i++) {
 }
 
 let max_sum = Math.max(...node_index_to_sum);
-console.log(node_in_use);
+// console.log(node_in_use);
 ```
 
 
