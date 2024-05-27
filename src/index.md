@@ -76,10 +76,11 @@ let max_sum = Math.max(...node_index_to_sum);
 
 ```js
 import * as d3 from "npm:d3";
+import forceBoundary from "npm:d3-force-boundary";
 
 // Specify the dimensions of the chart.
 const width = 1000;
-const height = 600;
+const height = 650;
 
 
 // Specify the color scale.
@@ -94,10 +95,11 @@ const nodes = node_in_use.map(d => ({...d}));
 // Create a simulation with several forces.
 const simulation = d3.forceSimulation(nodes)
     .force("link", d3.forceLink(links).id(d => d.index).distance(100))
-    .force("charge", d3.forceManyBody().strength(-200))
-    .force("x", d3.forceX())
-    .force("y", d3.forceY())
-    .force("collide", d3.forceCollide((d) => compute_radius(d.sum)));
+    .force("charge", d3.forceManyBody().strength(-300))
+    // .force("x", d3.forceX())
+    // .force("y", d3.forceY())
+    .force("collide", d3.forceCollide((d) => compute_radius(d.sum)))
+    .force("boundary", forceBoundary(- width/2, -height/2, width/2, height/2))
 
 // Create the SVG container.
 const svg = d3.create("svg")
