@@ -91,7 +91,7 @@ const color = d3.scaleOrdinal(d3.schemeCategory10);
 const links = link_in_use.map(d => ({...d}));
 const nodes = node_in_use.map(d => ({...d}));
 
-
+const boundary_offset = 30;
 // Create a simulation with several forces.
 const simulation = d3.forceSimulation(nodes)
     .force("link", d3.forceLink(links).id(d => d.index).distance(100))
@@ -99,7 +99,7 @@ const simulation = d3.forceSimulation(nodes)
     // .force("x", d3.forceX())
     // .force("y", d3.forceY())
     .force("collide", d3.forceCollide((d) => compute_radius(d.sum)))
-    .force("boundary", forceBoundary(- width/2, -height/2, width/2, height/2))
+    .force("boundary", forceBoundary(- width/2 + boundary_offset, -height/2 + boundary_offset, width/2 - boundary_offset, height/2 - boundary_offset))
 
 // Create the SVG container.
 const svg = d3.create("svg")
@@ -138,7 +138,7 @@ const labels = svg.append("g")
     .attr("x", d => d.x)
     .attr("y", d=> d.y)
     .attr("text-anchor", "middle")
-    .attr("dy", '-2em') // Vertical alignment
+    .attr("dy", '-1em') // Vertical alignment
     .style("font-size", "11px")
     .style("fill", "black")
     .style("font-weight", "bolder")
@@ -203,17 +203,12 @@ function compute_stroke_width(input){
 }
 
 function handleNodeClick(event, d) {
-    d.selected = !d.selected;  // Toggle selection state
-    d3.selectAll("circle").style("fill", d => color(d.group))
-    // Example action on click: toggle a class or change color
-    d3.select(this).style("fill", "red");
-    changeTo(d.name);
-    console.log("Data received from D3 node click:", d.name);
-}
-
-function externalFunction(data) {
-    console.log("Data received from D3 node click:", data);
-    // Implement additional logic to handle the data
+    // For some reason if statements dont work well here.
+    d.selected = !d.selected;
+    d3.selectAll("circle").style("fill", d => color(d.group));
+    node.data().forEach(dp => dp === d? null:dp.selected = false);
+    d3.select(this).style("fill", d.selected? "red": d => color(d.group));
+    d.selected? changeTo(d.name): changeTo("English");
 }
 
 display(svg.node());
