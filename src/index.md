@@ -1,7 +1,13 @@
 
 ```js
+import {Mutable} from "npm:@observablehq/stdlib";
+
 const langs_matrix = FileAttachment("./data/langs_matrix.csv").csv({typed: false});
-const threshold = view(Inputs.range([700, 10000], {step: 1, label: "Number of languages to include", value: 3000}));
+const threshold = view(Inputs.range([700, 10000], {step: 1, label: "Threshold", value: 3000}));
+// const numberFilter = view(Inputs.range([1, 150], {step: 1, label: "Number of languages to include", value: 50}));
+
+const languageFilter = Mutable("English");
+const changeTo = (name) => languageFilter.value = name;
 ```
 
 ```js
@@ -43,6 +49,7 @@ for (let i = 1; i < matrix.length; i++) {
 
 let node_names_arr = Array.from(node_names);
 let node_index_to_sum = new Array(node_names_arr.length).fill(0);
+let node_index_to_count = new Array(node_names_arr.length).fill(0);
 
 for (let i = 1; i < matrix.length; i++) {
     for (let j = i + 1; j < matrix[i].length; j++) {
@@ -52,6 +59,8 @@ for (let i = 1; i < matrix.length; i++) {
             link_in_use.push({'source': source_index, 'target': target_index, 'value': matrix[i][j]});
             node_index_to_sum[source_index] += matrix[i][j];
             node_index_to_sum[target_index] += matrix[i][j];
+            node_index_to_count[source_index] += 1;
+            node_index_to_count[target_index] += 1;
         }
     }
 }
@@ -61,7 +70,6 @@ for (let i = 0; i < node_names_arr.length; i++) {
 }
 
 let max_sum = Math.max(...node_index_to_sum);
-console.log(max_sum);
 // console.log(link_in_use);
 ```
 
@@ -114,7 +122,8 @@ const node = svg.append("g")
     .data(nodes)
     .join("circle")
     .attr("r", d => compute_radius(d.sum))
-    .attr("fill", d => color(d.group));
+    .attr("fill", d => color(d.group))
+    .on("click", handleNodeClick);;
 
 node.append("title")
     .text(d => d.name);
@@ -191,5 +200,66 @@ function compute_stroke_width(input){
     return Math.max(1, Math.log(input)/15);
 }
 
+function handleNodeClick(event, d) {
+    d.selected = !d.selected;  // Toggle selection state
+    d3.selectAll("circle").style("fill", d => color(d.group))
+    // Example action on click: toggle a class or change color
+    d3.select(this).style("fill", "red");
+    changeTo(d.name);
+    console.log("Data received from D3 node click:", d.name);
+}
+
+function externalFunction(data) {
+    console.log("Data received from D3 node click:", data);
+    // Implement additional logic to handle the data
+}
+
 display(svg.node());
+```
+
+```js
+    let numberFilter =  node_index_to_count[node_names_arr.indexOf(languageFilter)];
+    let sorted_langs_matrix = [...langs_matrix]
+    // Sort data by 'amount' in descending order and take the top 50 and take out its own
+    // Create a copy of the array to avoid mutating the original
+    const sortedFilteredLangs = sorted_langs_matrix.slice()
+    .sort((a, b) => {
+        // Ensure the keys exist and are numbers
+        const valA = Number(a[languageFilter]);
+        const valB = Number(b[languageFilter]);
+        return valB - valA;
+    })
+    .filter(item => item['Language'] !== languageFilter)
+    .slice(0, numberFilter);
+```
+
+```js
+    let calculation = `datum['${languageFilter}']/datum.total * 100`;
+    // console.log(calculation);
+```
+
+```js
+    vl.markBar({ tooltip: true }) // Make a bar chart
+      .data(sortedFilteredLangs)
+      .title("How many cognates does it share with " + languageFilter + "?")
+      .transform([
+          {
+            "joinaggregate": [{
+               "op": "sum",
+               "field": languageFilter,
+               "as": "total"
+            }]
+          },
+          {
+            "calculate":calculation,
+            "as": "ratio"
+          }])
+      .encode(
+        vl.y().fieldQ(languageFilter).title("Number of cognates"),
+        vl.x().fieldO("Language").sort("-y").axis({labelAngle: -45}).title("Language (Descending order)"),
+        vl.color({"legend":null ,"field":"ratio", "type": "quantitative", "sort":"y", "scale":{"type": "linear","scheme":{"name":"purples", "extent":[0.5, 1]}}}),
+        vl.tooltip(['Language', {"field":languageFilter, "type": "quantitative", "title": "Number of cognates"}, {"field":"ratio", "type": "quantitative", "title": "Percent of the total(Current Chart)"}]),
+      ).width(width) // Set chart width to vary with the webpage size
+      .height(300) // Set chart height
+    .render()
 ```
