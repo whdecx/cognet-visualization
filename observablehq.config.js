@@ -7,13 +7,14 @@ export default {
   // all pages will be listed in alphabetical order. Listing pages explicitly
   // lets you organize them into sections and have unlisted pages.
   pages: [
+    {name: "Comparison Graph", path: "Comparison Graph"},
   ],
 
   // Some additional configuration options and their defaults:
   theme: "light", // try "light", "dark", "slate", etc.
   // header: "", // what to show in the header (HTML)
   // footer: "Built with Observable.", // what to show in the footer (HTML)
-  // toc: true, // whether to show the table of contents
+  // toc: false, // whether to show the table of contents
   // pager: true, // whether to show previous & next links in the footer
   root: "src", // path to the source root for preview
   // output: "dist", // path to the output root for build
