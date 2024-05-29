@@ -1,4 +1,15 @@
 
+# Cognet Visualization
+
+#### Description
+This visualization allows a user to compare languages based on the number of shared cognates. A cognate is a word having the same linguistic derivation as another; from the same original word or root (e.g., English is, German ist, Latin est, from Indo-European esti ).
+The cognates were determined algorithmically as detailed in the [ACL CogNet paper](https://aclanthology.org/P19-1302.pdf). 
+
+#### Instructions
+1. Select a cognate count threshold
+2. The force directed graph will display langauges with connections between languages that meet the cognate threshold
+3. Click on a languge on the graph to select it. All connected langugeas will be highlighted
+4. The bar chart will display languages ranked in order of most shared cognates to least shared cognates.
 ```js
 import {Mutable} from "npm:@observablehq/stdlib";
 
