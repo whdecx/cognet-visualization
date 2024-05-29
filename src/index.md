@@ -7,8 +7,8 @@ The cognates were determined algorithmically as detailed in the [ACL CogNet pape
 
 #### Instructions
 1. Select a cognate count threshold
-2. The force directed graph will display langauges with connections between languages that meet the cognate threshold
-3. Click on a languge on the graph to select it. All connected langugeas will be highlighted
+2. The force directed graph will display languages with connections between languages that meet the cognate threshold
+3. Click on a language on the graph to select it. All connected languages will be highlighted
 4. The bar chart will display languages ranked in order of most shared cognates to least shared cognates.
 ```js
 import {Mutable} from "npm:@observablehq/stdlib";
