@@ -75,7 +75,7 @@ for (let i = 1; i < matrix.length; i++) {
 }
 
 for (let i = 0; i < node_names_arr.length; i++) {
-    node_in_use.push({'name': node_names_arr[i], 'index': i, 'group': 0, 'sum': node_index_to_sum[i], 'neighbors': Array.from(node_index_to_neighbor_indices[i])});
+    node_in_use.push({'name': node_names_arr[i], 'index': i, 'group': 'C', 'sum': node_index_to_sum[i], 'neighbors': Array.from(node_index_to_neighbor_indices[i])});
 }
 
 let max_sum = Math.max(...node_index_to_sum);
@@ -93,7 +93,8 @@ const height = 650;
 
 
 // Specify the color scale.
-const color = d3.scaleOrdinal(d3.schemeCategory10);
+const color = d3.scaleOrdinal(d3.schemeAccent);
+const uniform_color_scheme = d3.schemePaired[0];
 
 // The force simulation mutates links and nodes, so create a copy
 // so that re-evaluating this cell produces the same result.
@@ -119,7 +120,7 @@ const svg = d3.create("svg")
 
 // Add a line for each link, and a circle for each node.
 const link = svg.append("g")
-    .attr("stroke", "#999")
+    .attr("stroke", "#ccc")
     .attr("stroke-opacity", 0.6)
     .selectAll("line")
     .data(links)
@@ -133,7 +134,7 @@ const node = svg.append("g")
     .data(nodes)
     .join("circle")
     .attr("r", d => compute_radius(d.sum))
-    .attr("fill", d => color(d.group))
+    .attr("fill", d => uniform_color_scheme)
     .attr("id", d => '${d.index}')
     .on("click", handleNodeClick);
 
@@ -149,7 +150,7 @@ const labels = svg.append("g")
     .attr("y", d=> d.y)
     .attr("text-anchor", "middle")
     .attr("dy", '-1em') // Vertical alignment
-    .style("font-size", "11px")
+    .style("font-size", "15px")
     .style("fill", "black")
     .style("font-weight", "bolder")
     .style("font-family", "Arial, sans-serif")
@@ -215,10 +216,10 @@ function compute_stroke_width(input){
 function handleNodeClick(event, d) {
     // For some reason if statements dont work well here.
     d.selected = !d.selected;
-    d3.selectAll("circle").style("fill", d => color(d.group));
+    d3.selectAll("circle").style("fill", d => uniform_color_scheme);
     node.data().forEach(dp => dp === d? null:dp.selected = false);
     d.selected ? svg.selectAll("circle").filter((dp, i) => d.neighbors.includes(i)).style("fill", "yellow"):null;
-    d3.select(this).style("fill", d.selected? "red": d => color(d.group));
+    d3.select(this).style("fill", d.selected? "red": d => uniform_color_scheme);
     d.selected? changeTo(d.name): changeTo("English");
 }
 
